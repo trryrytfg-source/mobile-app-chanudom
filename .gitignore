@@ -1,0 +1,7 @@
+# Local database secrets & environment overrides
+config/database.local.php
+.env
+.env.*
+
+# Packaged deliverables
+*.zip

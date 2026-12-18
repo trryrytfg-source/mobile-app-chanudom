@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ต้นแบบหน้าจอระบบยืม–คืนอุปกรณ์ (Equipment Borrowing and Returning System) แบบ Mobile-first Responsive" />
+  <title>ระบบยืม–คืนอุปกรณ์ | Prototype Frontend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Prototype Disclaimer Banner -->
+  <div class="prototype-banner" role="status" aria-live="polite">
+    <div class="prototype-banner__inner">
+      <span class="prototype-banner__badge">PROTOTYPE</span>
+      <span class="prototype-banner__text">
+        โหมดต้นแบบ UI (Mock Data ในหน่วยความจำ) — ยังไม่เชื่อมต่อ PHP/Database ไม่มีการบันทึกข้อมูลจริง
+      </span>
+      <div class="prototype-banner__actions" id="demo-role-switcher" hidden>
+        <label for="quick-role-select" class="sr-only">สลับบทบาททดสอบ</label>
+        <select id="quick-role-select" class="prototype-banner__select" aria-label="สลับบทบาททดสอบ">
+          <option value="borrower">ทดสอบ: ผู้ยืม (นักศึกษา)</option>
+          <option value="staff">ทดสอบ: เจ้าหน้าที่ดูแลอุปกรณ์</option>
+          <option value="admin">ทดสอบ: ผู้ดูแลระบบ</option>
+        </select>
+        <button type="button" id="btn-reset-demo" class="prototype-banner__reset" title="คืนค่าข้อมูลจำลองเริ่มต้น">
+          รีเซ็ตข้อมูลจำลอง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app-shell" class="app-shell app-shell--guest">
+    <!-- Top Header -->
+    <header id="app-header" class="app-header" hidden>
+      <div class="app-header__left">
+        <button type="button" id="btn-back" class="icon-btn app-header__back" aria-label="ย้อนกลับ" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" id="btn-menu-toggle" class="icon-btn app-header__menu-btn" aria-label="เปิดเมนู" aria-expanded="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="app-header__brand">
+          <span class="app-header__title" id="header-page-title">ระบบยืม–คืนอุปกรณ์</span>
+          <span class="app-header__subtitle" id="header-user-meta"></span>
+        </div>
+      </div>
+      <div class="app-header__right">
+        <button type="button" id="btn-header-notify" class="icon-btn notify-btn" aria-label="การแจ้งเตือน">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="notify-btn__badge" id="header-notify-count" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Desktop / Drawer Sidebar Navigation -->
+    <aside id="app-sidebar" class="app-sidebar" aria-label="เมนูนำทางหลัก" hidden>
+      <div class="app-sidebar__brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4zm0 5l8 4 8-4m-16 5l8 4 8-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">ระบบยืม–คืนอุปกรณ์</div>
+          <div class="brand-org">ศูนย์บริการครุภัณฑ์และโสตฯ</div>
+        </div>
+      </div>
+      <div id="sidebar-user-card" class="sidebar-user-card"></div>
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      <div class="app-sidebar__footer">
+        <button type="button" id="btn-sidebar-logout" class="btn btn--outline btn--full btn--sm">
+          ออกจากระบบ
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Main View Container -->
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="เมนูหลักบนมือถือ" hidden></nav>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="modal-root" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="document">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button type="button" class="icon-btn" data-modal-close aria-label="ปิดหน้าต่าง">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (Classic defer for full compatibility on both http://localhost and file://) -->
+  <script defer src="js/data/mock-data.js"></script>
+  <script defer src="js/core/store.js"></script>
+  <script defer src="js/core/validator.js"></script>
+  <script defer src="js/core/router.js"></script>
+  <script defer src="js/components/modal.js"></script>
+  <script defer src="js/components/layout-ui.js"></script>
+  <script defer src="js/views/auth.view.js"></script>
+  <script defer src="js/views/borrower.view.js"></script>
+  <script defer src="js/views/staff.view.js"></script>
+  <script defer src="js/views/admin.view.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

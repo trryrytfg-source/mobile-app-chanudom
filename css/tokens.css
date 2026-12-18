@@ -1,0 +1,95 @@
+:root {
+  /* White-Blue Cyberpunk Palette (Clean Cyber Lab) */
+  --color-primary-900: #061830;
+  --color-primary-700: #004eb8;
+  --color-primary-600: #0077ff;
+  --color-primary-500: #00b4ff;
+  --color-primary-100: #dff1ff;
+  --color-primary-50: #eff7ff;
+
+  /* Cyber Neon Accents */
+  --color-cyber-cyan: #00dcff;
+  --color-cyber-ice: #e8f6ff;
+  --color-cyber-glow: 0 0 18px rgba(0, 145, 255, 0.22);
+  --color-cyber-glow-strong: 0 0 24px rgba(0, 200, 255, 0.36);
+
+  /* Crisp Light / Frosted Surfaces */
+  --color-bg: #edf5fd;
+  --color-surface: rgba(255, 255, 255, 0.90);
+  --color-surface-solid: #ffffff;
+  --color-surface-subtle: #f2f8ff;
+  --color-border: rgba(0, 132, 255, 0.20);
+  --color-border-strong: rgba(0, 119, 255, 0.38);
+  --color-text: #091d36;
+  --color-text-secondary: #2e4b6e;
+  --color-text-muted: #587596;
+
+  /* Semantic & Status Colors (High-contrast + Icon + Text) */
+  --color-success-bg: #e4fbf4;
+  --color-success-text: #046c4e;
+  --color-success-border: #6ee7c0;
+
+  --color-warning-bg: #fff6df;
+  --color-warning-text: #8c4b00;
+  --color-warning-border: #f8c663;
+
+  --color-danger-bg: #ffe9ee;
+  --color-danger-text: #b41634;
+  --color-danger-border: #f79ab0;
+
+  --color-info-bg: #e2f3ff;
+  --color-info-text: #0055b8;
+  --color-info-border: #72c4ff;
+
+  --color-neutral-bg: #eef4fa;
+  --color-neutral-text: #445a74;
+  --color-neutral-border: #c2d4e8;
+
+  --color-purple-bg: #eceeff;
+  --color-purple-text: #3a32b0;
+  --color-purple-border: #a5b0ff;
+
+  /* Typography */
+  --font-sans: 'Noto Sans Thai', 'Chakra Petch', 'Segoe UI', sans-serif;
+  --font-display: 'Chakra Petch', 'Noto Sans Thai', sans-serif;
+  --font-tech: 'Orbitron', 'Chakra Petch', monospace;
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radius & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 2px 10px rgba(0, 88, 190, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 102, 220, 0.11);
+  --shadow-lg: 0 16px 38px rgba(6, 24, 48, 0.18);
+
+  /* Layout Dimensions */
+  --header-height: 60px;
+  --bottom-nav-height: 66px;
+  --sidebar-width: 268px;
+  --touch-min: 44px;
+
+  /* Z-index */
+  --z-header: 30;
+  --z-bottom-nav: 35;
+  --z-backdrop: 45;
+  --z-sidebar: 50;
+  --z-modal: 70;
+  --z-toast: 90;
+}
